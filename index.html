@@ -409,6 +409,130 @@
           animation: none !important;
         }
       }
+      #title {
+        position: fixed;
+        z-index: 2;
+        inset: 0 0 auto;
+        height: 104px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 0 20px;
+        pointer-events: none;
+        font-size: clamp(1.7rem, 6.5vw, 3rem);
+      }
+      #title:empty {
+        display: none;
+      }
+      section.step {
+        margin-top: 104px;
+        height: calc(100% - 104px);
+        padding-top: 0;
+      }
+      .orbit {
+        position: relative;
+        width: min(100%, 380px);
+        height: min(410px, 60vh);
+        flex: none;
+      }
+      .orbit::before {
+        content: "";
+        position: absolute;
+        inset: 11% 14% 15%;
+        border: 3px dashed #90caf9;
+        border-radius: 50%;
+      }
+      .orbit .nine {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        translate: -50% -50%;
+        width: 130px;
+        height: 130px;
+        font-size: 4rem;
+      }
+      .orbit ul {
+        display: block;
+      }
+      .orbit li {
+        position: absolute;
+        translate: -50% -50%;
+        width: 108px;
+        flex-direction: column;
+        justify-content: center;
+        text-align: center;
+        gap: 4px;
+        padding: 8px 4px;
+        border-radius: 22px;
+        font-size: 0.95rem;
+        line-height: 1.3;
+        animation: orb 3.5s ease-in-out infinite;
+      }
+      .orbit .ic {
+        width: 36px;
+        height: 36px;
+      }
+      .orbit .ic svg {
+        width: 20px;
+        height: 20px;
+      }
+      @keyframes orb {
+        50% {
+          transform: translate(4px, -10px);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .orbit li {
+          animation: none;
+        }
+      }
+      #title.rise {
+        animation: rise 3.1s both;
+      }
+      @keyframes rise {
+        0% {
+          opacity: 0;
+          transform: translateY(calc(50vh - 52px)) scale(0.7);
+        }
+        10%,
+        74% {
+          opacity: 1;
+          transform: translateY(calc(50vh - 52px)) scale(1.1);
+        }
+        100% {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      body.intro .step .in {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: none;
+      }
+      body.intro .step * {
+        animation-play-state: paused !important;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #title.rise {
+          animation: none;
+        }
+        body.intro .step .in {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      .scene .bounce {
+        transform-box: fill-box;
+      }
+      .on .bounce {
+        animation: bounce 1s ease-in-out infinite;
+      }
+      @keyframes bounce {
+        50% {
+          transform: translateY(-10px);
+        }
+      }
     </style>
   </head>
   <body>
@@ -698,9 +822,8 @@
           <button class="btn" id="start">يلا نبدأ</button>
         </div>
       </section>
-      <section>
+      <section class="step" data-title="المواقف دي حصلت معاك؟">
         <div class="in">
-          <h2>المواقف دي حصلت معاك؟</h2>
           <svg
             class="scene"
             viewBox="0 0 320 240"
@@ -826,9 +949,8 @@
           <p>1 من 3</p>
         </div>
       </section>
-      <section>
+      <section class="step" data-title="المواقف دي حصلت معاك؟">
         <div class="in">
-          <h2>المواقف دي حصلت معاك؟</h2>
           <svg
             class="scene"
             viewBox="0 0 320 240"
@@ -964,9 +1086,8 @@
           <p>2 من 3</p>
         </div>
       </section>
-      <section>
+      <section class="step" data-title="المواقف دي حصلت معاك؟">
         <div class="in">
-          <h2>المواقف دي حصلت معاك؟</h2>
           <svg
             class="scene"
             viewBox="0 0 320 240"
@@ -1067,9 +1188,8 @@
           <p>3 من 3</p>
         </div>
       </section>
-      <section>
+      <section class="step" data-title="هتستفيد إيه؟">
         <div class="in">
-          <h2>هتستفيد إيه؟</h2>
           <svg
             class="scene"
             viewBox="0 0 320 240"
@@ -1234,9 +1354,8 @@
           <p>1 من 3</p>
         </div>
       </section>
-      <section>
+      <section class="step" data-title="هتستفيد إيه؟">
         <div class="in">
-          <h2>هتستفيد إيه؟</h2>
           <svg
             class="scene"
             viewBox="0 0 320 240"
@@ -1426,9 +1545,8 @@
           <p>2 من 3</p>
         </div>
       </section>
-      <section>
+      <section class="step" data-title="هتستفيد إيه؟">
         <div class="in">
-          <h2>هتستفيد إيه؟</h2>
           <svg
             class="scene"
             viewBox="0 0 320 240"
@@ -1582,72 +1700,215 @@
           <p>3 من 3</p>
         </div>
       </section>
-      <section>
+      <section class="step" data-title="هتتعلم إيه؟">
         <div class="in">
-          <h2>هتتعلم إيه؟</h2>
-          <div class="nine">9<small>محاضرات</small></div>
-          <ul class="apps" dir="ltr">
-            <li>
-              <span class="ic"
-                ><svg
-                  aria-hidden="true"
-                  xmlns="http://www.w3.org/2000/svg"
-                  viewBox="0 -960 960 960"
+          <div class="orbit" dir="ltr">
+            <div class="nine">9<small>محاضرات</small></div>
+            <ul>
+              <li style="left: 50%; top: 11%; animation-delay: -0s">
+                <span class="ic"
+                  ><svg
+                    aria-hidden="true"
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 -960 960 960"
+                  >
+                    <path
+                      d="M70-120q-13 0-21.5-8.5T40-150q0-13 8.5-21.5T70-180h820q13 0 21.5 8.5T920-150q0 13-8.5 21.5T890-120H70Zm70-120q-24 0-42-18t-18-42v-480q0-24 18-42t42-18h680q24 0 42 18t18 42v480q0 24-18 42t-42 18H140Z"
+                    /></svg></span
+                ><span>Computer Basics</span>
+              </li>
+              <li style="left: 84%; top: 38%; animation-delay: -0.7s">
+                <span class="ic"
+                  ><svg
+                    aria-hidden="true"
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 -960 960 960"
+                  >
+                    <path
+                      d="M349-250h262q13 0 21.5-8.5T641-280q0-13-8.5-21.5T611-310H349q-13 0-21.5 8.5T319-280q0 13 8.5 21.5T349-250Zm0-170h262q13 0 21.5-8.5T641-450q0-13-8.5-21.5T611-480H349q-13 0-21.5 8.5T319-450q0 13 8.5 21.5T349-420ZM220-80q-24 0-42-18t-18-42v-680q0-24 18-42t42-18h336q12 0 23.5 5t19.5 13l183 183q8 8 13 19.5t5 23.5v496q0 24-18 42t-42 18H220Zm331-584q0 13 8.5 21.5T581-634h159L551-820v156Z"
+                    /></svg></span
+                ><span>Word</span>
+              </li>
+              <li style="left: 71%; top: 83%; animation-delay: -1.4s">
+                <span class="ic"
+                  ><svg
+                    aria-hidden="true"
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 -960 960 960"
+                  >
+                    <path
+                      d="M120-639v-141q0-24.75 17.63-42.38Q155.25-840 180-840h600q24.75 0 42.38 17.62Q840-804.75 840-780v141H120Zm60 518q-24.75 0-42.37-17.63Q120-156.25 120-181v-398h190v458H180Zm470 0v-458h190v398q0 24.75-17.62 42.37Q804.75-121 780-121H650Zm-280 0v-458h220v458H370Z"
+                    /></svg></span
+                ><span>Excel</span>
+              </li>
+              <li
+                style="
+                  left: 29%;
+                  top: 83%;
+                  animation-delay: -2.0999999999999996s;
+                "
+              >
+                <span class="ic"
+                  ><svg
+                    aria-hidden="true"
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 -960 960 960"
+                  >
+                    <path
+                      d="M629-467q7-5 7-13t-7-13L410-634q-8-5-15.5-.5T387-621v282q0 9 7.5 13.5t15.5-.5l219-141ZM180-120q-24 0-42-18t-18-42v-600q0-24 18-42t42-18h600q24 0 42 18t18 42v600q0 24-18 42t-42 18H180Z"
+                    /></svg></span
+                ><span>PowerPoint</span>
+              </li>
+              <li style="left: 16%; top: 38%; animation-delay: -2.8s">
+                <span class="ic"
+                  ><svg
+                    aria-hidden="true"
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 -960 960 960"
+                  >
+                    <path
+                      d="M147-376q-45 0-76-31.21T40-483q0-44.58 31.21-75.79Q102.42-590 147-590v-123q0-24 18-42t42-18h166q0-45 31-76t76-31q45 0 76 31.21T587-773h166q24 0 42 18t18 42v123q45 0 76 31.21T920-483q0 44.58-31.21 75.79Q857.58-376 813-376v196q0 24-18 42t-42 18H207q-24 0-42-18t-18-42v-196Zm224.5-111.74q11.5-11.73 11.5-28.5 0-16.76-11.74-28.26-11.73-11.5-28.5-11.5-16.76 0-28.26 11.74-11.5 11.73-11.5 28.5 0 16.76 11.74 28.26 11.73 11.5 28.5 11.5 16.76 0 28.26-11.74Zm274 0q11.5-11.73 11.5-28.5 0-16.76-11.74-28.26-11.73-11.5-28.5-11.5-16.76 0-28.26 11.74-11.5 11.73-11.5 28.5 0 16.76 11.74 28.26 11.73 11.5 28.5 11.5 16.76 0 28.26-11.74ZM342-285h276q12.75 0 21.38-8.68 8.62-8.67 8.62-21.5 0-12.82-8.62-21.32-8.63-8.5-21.38-8.5H342q-12.75 0-21.37 8.68-8.63 8.67-8.63 21.5 0 12.82 8.63 21.32 8.62 8.5 21.37 8.5Z"
+                    /></svg></span
+                ><span>AI Tools</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+      <section class="step" data-title="تطبيق عملي على كل جزء">
+        <div class="in">
+          <svg
+            class="scene"
+            viewBox="0 0 320 240"
+            role="img"
+            aria-label="شخص مبسوط بيطبق على الكمبيوتر"
+            direction="ltr"
+          >
+            <g class="bounce">
+              <g transform="translate(160 96)">
+                <path d="M-42 105 Q-42 38 0 38 Q42 38 42 105Z" fill="#2196F3" />
+                <circle r="33" fill="#F2B8A0" />
+                <path
+                  d="M-33 -5 Q-36 -42 2 -38 Q38 -38 33 -3 Q22 -24 -8 -21 Q-24 -18 -33 -5Z"
+                  fill="#2F2E41"
+                />
+                <g
+                  stroke="#2F2E41"
+                  stroke-width="3"
+                  fill="none"
+                  stroke-linecap="round"
                 >
-                  <path
-                    d="M70-120q-13 0-21.5-8.5T40-150q0-13 8.5-21.5T70-180h820q13 0 21.5 8.5T920-150q0 13-8.5 21.5T890-120H70Zm70-120q-24 0-42-18t-18-42v-480q0-24 18-42t42-18h680q24 0 42 18t18 42v480q0 24-18 42t-42 18H140Z"
-                  /></svg></span
-              ><span>Computer Basics</span>
-            </li>
-            <li>
-              <span class="ic"
-                ><svg
-                  aria-hidden="true"
-                  xmlns="http://www.w3.org/2000/svg"
-                  viewBox="0 -960 960 960"
-                >
-                  <path
-                    d="M349-250h262q13 0 21.5-8.5T641-280q0-13-8.5-21.5T611-310H349q-13 0-21.5 8.5T319-280q0 13 8.5 21.5T349-250Zm0-170h262q13 0 21.5-8.5T641-450q0-13-8.5-21.5T611-480H349q-13 0-21.5 8.5T319-450q0 13 8.5 21.5T349-420ZM220-80q-24 0-42-18t-18-42v-680q0-24 18-42t42-18h336q12 0 23.5 5t19.5 13l183 183q8 8 13 19.5t5 23.5v496q0 24-18 42t-42 18H220Zm331-584q0 13 8.5 21.5T581-634h159L551-820v156Z"
-                  /></svg></span
-              ><span>Word</span>
-            </li>
-            <li>
-              <span class="ic"
-                ><svg
-                  aria-hidden="true"
-                  xmlns="http://www.w3.org/2000/svg"
-                  viewBox="0 -960 960 960"
-                >
-                  <path
-                    d="M120-639v-141q0-24.75 17.63-42.38Q155.25-840 180-840h600q24.75 0 42.38 17.62Q840-804.75 840-780v141H120Zm60 518q-24.75 0-42.37-17.63Q120-156.25 120-181v-398h190v458H180Zm470 0v-458h190v398q0 24.75-17.62 42.37Q804.75-121 780-121H650Zm-280 0v-458h220v458H370Z"
-                  /></svg></span
-              ><span>Excel</span>
-            </li>
-            <li>
-              <span class="ic"
-                ><svg
-                  aria-hidden="true"
-                  xmlns="http://www.w3.org/2000/svg"
-                  viewBox="0 -960 960 960"
-                >
-                  <path
-                    d="M629-467q7-5 7-13t-7-13L410-634q-8-5-15.5-.5T387-621v282q0 9 7.5 13.5t15.5-.5l219-141ZM180-120q-24 0-42-18t-18-42v-600q0-24 18-42t42-18h600q24 0 42 18t18 42v600q0 24-18 42t-42 18H180Z"
-                  /></svg></span
-              ><span>PowerPoint</span>
-            </li>
-            <li>
-              <span class="ic"
-                ><svg
-                  aria-hidden="true"
-                  xmlns="http://www.w3.org/2000/svg"
-                  viewBox="0 -960 960 960"
-                >
-                  <path
-                    d="M147-376q-45 0-76-31.21T40-483q0-44.58 31.21-75.79Q102.42-590 147-590v-123q0-24 18-42t42-18h166q0-45 31-76t76-31q45 0 76 31.21T587-773h166q24 0 42 18t18 42v123q45 0 76 31.21T920-483q0 44.58-31.21 75.79Q857.58-376 813-376v196q0 24-18 42t-42 18H207q-24 0-42-18t-18-42v-196Zm224.5-111.74q11.5-11.73 11.5-28.5 0-16.76-11.74-28.26-11.73-11.5-28.5-11.5-16.76 0-28.26 11.74-11.5 11.73-11.5 28.5 0 16.76 11.74 28.26 11.73 11.5 28.5 11.5 16.76 0 28.26-11.74Zm274 0q11.5-11.73 11.5-28.5 0-16.76-11.74-28.26-11.73-11.5-28.5-11.5-16.76 0-28.26 11.74-11.5 11.73-11.5 28.5 0 16.76 11.74 28.26 11.73 11.5 28.5 11.5 16.76 0 28.26-11.74ZM342-285h276q12.75 0 21.38-8.68 8.62-8.67 8.62-21.5 0-12.82-8.62-21.32-8.63-8.5-21.38-8.5H342q-12.75 0-21.37 8.68-8.63 8.67-8.63 21.5 0 12.82 8.63 21.32 8.62 8.5 21.37 8.5Z"
-                  /></svg></span
-              ><span>AI Tools</span>
-            </li>
-          </ul>
+                  <path d="M-17 -9 Q-11 -13 -5 -9 M5 -9 Q11 -13 17 -9" />
+                  <path d="M-12 9 Q0 23 12 9" />
+                </g>
+                <circle cx="-11" r="3.5" fill="#2F2E41" />
+                <circle cx="11" r="3.5" fill="#2F2E41" />
+              </g>
+              <path
+                d="M128 140 L86 92 M192 140 L234 92"
+                stroke="#2196F3"
+                stroke-width="18"
+                stroke-linecap="round"
+                fill="none"
+              />
+              <circle cx="84" cy="88" r="12" fill="#F2B8A0" />
+              <circle cx="236" cy="88" r="12" fill="#F2B8A0" />
+            </g>
+            <path d="M108 148 H212 L224 214 H96Z" fill="#0D47A1" />
+            <circle cx="160" cy="181" r="10" fill="#90CAF9" />
+            <rect
+              x="60"
+              y="214"
+              width="200"
+              height="10"
+              rx="5"
+              fill="#0D47A1"
+            />
+            <text
+              x="40"
+              y="50"
+              font-size="30"
+              font-weight="800"
+              fill="#2196F3"
+              text-anchor="middle"
+              class="pop"
+              style="animation-delay: 0s"
+            >
+              ★
+            </text>
+            <text
+              x="282"
+              y="46"
+              font-size="30"
+              font-weight="800"
+              fill="#0D47A1"
+              text-anchor="middle"
+              class="pop"
+              style="animation-delay: 0.17s"
+            >
+              ★
+            </text>
+            <text
+              x="160"
+              y="28"
+              font-size="30"
+              font-weight="800"
+              fill="#2196F3"
+              text-anchor="middle"
+              class="pop"
+              style="animation-delay: 0.34s"
+            >
+              ✓
+            </text>
+            <text
+              x="36"
+              y="150"
+              font-size="30"
+              font-weight="800"
+              fill="#0D47A1"
+              text-anchor="middle"
+              class="pop"
+              style="animation-delay: 0.51s"
+            >
+              ♪
+            </text>
+            <text
+              x="286"
+              y="148"
+              font-size="30"
+              font-weight="800"
+              fill="#2196F3"
+              text-anchor="middle"
+              class="pop"
+              style="animation-delay: 0.68s"
+            >
+              ★
+            </text>
+            <text
+              x="95"
+              y="30"
+              font-size="30"
+              font-weight="800"
+              fill="#90CAF9"
+              text-anchor="middle"
+              class="pop"
+              style="animation-delay: 0.8500000000000001s"
+            >
+              ●
+            </text>
+            <text
+              x="228"
+              y="26"
+              font-size="30"
+              font-weight="800"
+              fill="#90CAF9"
+              text-anchor="middle"
+              class="pop"
+              style="animation-delay: 1.02s"
+            >
+              ●
+            </text>
+          </svg>
         </div>
       </section>
       <section>
@@ -1737,6 +1998,7 @@
         </div>
       </section>
     </main>
+    <h2 id="title" aria-live="polite"></h2>
     <nav>
       <button id="prev" aria-label="السابق">→</button>
       <div id="dots"></div>
@@ -1751,6 +2013,23 @@
       s.forEach(() => dots.appendChild(document.createElement("i")));
       function set(i) {
         cur = i;
+        const tt = document.getElementById("title"),
+          v = s[i].dataset.title || "";
+        if (tt.textContent !== v) {
+          tt.textContent = v;
+          clearTimeout(window.it);
+          tt.classList.remove("rise");
+          document.body.classList.remove("intro");
+          if (v) {
+            void tt.offsetWidth;
+            tt.classList.add("rise");
+            document.body.classList.add("intro");
+            window.it = setTimeout(
+              () => document.body.classList.remove("intro"),
+              3100,
+            );
+          }
+        }
         s.forEach((e, n) => e.classList.toggle("on", n === i));
         [...dots.children].forEach((d, n) => d.classList.toggle("on", n === i));
         prev.disabled = i === 0;
