@@ -576,6 +576,45 @@
           transform: scaleX(1);
         }
       }
+      .hint {
+        width: 52px;
+        height: 52px;
+        flex: none;
+        fill: #2196f3;
+        animation: swipe 1.6s ease-in-out infinite;
+      }
+      @keyframes swipe {
+        0% {
+          transform: translateX(-30px);
+          opacity: 0;
+        }
+        30% {
+          opacity: 1;
+        }
+        80%,
+        100% {
+          transform: translateX(30px);
+          opacity: 0;
+        }
+      }
+      .again {
+        background: transparent;
+        color: #0d47a1;
+        border: 3px solid #0d47a1;
+        padding: 10px 26px;
+        font-size: 1.05rem;
+      }
+      section:last-of-type .art {
+        max-height: 22vh;
+      }
+      section:last-of-type .in {
+        gap: 14px;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .hint {
+          animation: none;
+        }
+      }
     </style>
   </head>
   <body>
@@ -861,7 +900,17 @@
             </g>
           </svg>
           <p>كورس أساسيات كمبيوتر و Office و AI Tools للمدرسين</p>
-          <button class="btn" id="start">يلا نبدأ</button>
+          <button class="btn" id="start">يلا نبدأ</button
+          ><svg
+            class="hint"
+            aria-label="اسحب"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 -960 960 960"
+          >
+            <path
+              d="M833-740q-79-69-171-104.5T470-880q-107 0-192 39.5T140-724q-7 10-16 17t-21 7q-8 0-11.5-8t1.5-16q53-94 152.5-145T470-920q103 0 196 34.5T840-787v-73q0-8 6-14t14-6q8 0 14 6t6 14v130q0 13-8.5 21.5T850-700H720q-8 0-14-6t-6-14q0-8 6-14t14-6h113ZM470-80q-22 0-42-8t-36-24L202-302q-8-8-9-19t5-20l1-1q11-16 28.5-22.5T264-366l96 26v-340q0-13 8.5-21.5T390-710q13 0 21.5 8.5T420-680v290h67v-150q0-13 8.5-21.5T517-570q13 0 21.5 8.5T547-540v150h66v-110q0-13 8.5-21.5T643-530q13 0 21.5 8.5T673-500v110h67v-30q0-13 8.5-21.5T770-450q13 0 21.5 8.5T800-420v180q0 66-47 113T640-80H470Z"
+            />
+          </svg>
         </div>
       </section>
       <section class="step" data-title="المواقف دي حصلت معاك؟">
@@ -2262,7 +2311,7 @@
           <p>احجز مكانك على WhatsApp</p>
           <a
             class="btn"
-            href="https://wa.me/201124048668"
+            href="https://wa.me/201124048668?text=%D9%85%D9%87%D8%AA%D9%85%20%D8%A8%D9%83%D9%88%D8%B1%D8%B3%20%D8%A7%D9%84%D9%83%D9%85%D8%A8%D9%8A%D9%88%D8%AA%D8%B1%20%D9%84%D9%84%D9%85%D8%AF%D8%B1%D8%B3%D9%8A%D9%86"
             target="_blank"
             rel="noopener"
             ><span class="ic"
@@ -2277,6 +2326,7 @@
             >كلمني على WhatsApp</a
           >
           <p dir="ltr">01124048668</p>
+          <button class="btn again" id="again">ارجع للأول ↺</button>
         </div>
       </section>
     </main>
@@ -2293,6 +2343,7 @@
         next = document.getElementById("next");
       let cur = 0,
         locked = false;
+      const seen = new Set();
       s.forEach(() => dots.appendChild(document.createElement("i")));
       function set(i) {
         cur = i;
@@ -2305,7 +2356,12 @@
           document.body.classList.remove("intro");
           lock(false);
           tt.classList.toggle("big", i === 0);
-          if (v && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          if (
+            v &&
+            !seen.has(v) &&
+            !matchMedia("(prefers-reduced-motion: reduce)").matches
+          ) {
+            seen.add(v);
             void tt.offsetWidth;
             tt.classList.add("rise");
             document.body.classList.add("intro");
@@ -2346,6 +2402,7 @@
       s.forEach((e) => io.observe(e));
       prev.onclick = () => go(cur - 1);
       next.onclick = start.onclick = () => go(cur + 1);
+      again.onclick = () => go(0);
       addEventListener("keydown", (e) => {
         if (e.key === "ArrowLeft") {
           e.preventDefault();
